@@ -42,14 +42,6 @@ const SettingsPage: React.FC = () => {
     alert('Settings saved successfully!');
   };
 
-  return (
-    <div>
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Settings</h1>
-        <p className="mt-1 text-sm text-gray-500">
-          Manage your account preferences and system settings
-        </p>
-      </div>
       {/* Settings Navigation */}
       <div className="card mb-6">
         <div className="border-b border-gray-200">
@@ -90,17 +82,6 @@ const SettingsPage: React.FC = () => {
             <button
               onClick={() => setActiveTab('security')}
               className={`whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium flex items-center ${
-                activeTab === 'security'
-                  ? 'border-primary-500 text-primary-600'
-                  : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
-              }`}
-            >
-              <ShieldCheckIcon className="h-5 w-5 mr-2" />
-              Security
-            </button>
-          </nav>
-        </div>
-      </div>
       {/* General Settings */}
       {activeTab === 'general' && (
         <div className="card">
@@ -192,6 +173,15 @@ const SettingsPage: React.FC = () => {
                   <div>
                     <label className="form-label">Default Map Layer</label>
                     <select className="form-input">
+                      <option>OpenStreetMap</option>
+                      <option>Satellite</option>
+                      <option>Topographic</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
       {/* Profile Settings */}
       {activeTab === 'profile' && (
         <div className="card">
@@ -282,6 +272,16 @@ const SettingsPage: React.FC = () => {
               </div>
             </form>
           </div>
+        </div>
+      )}
+        </div>
+      )}
+                activeTab === 'security'
+                  ? 'border-primary-500 text-primary-600'
+                  : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
+              }`}
+            >
+              <ShieldCheckIcon className="h-5 w-5 mr-2" />
       {/* Notification Settings */}
       {activeTab === 'notifications' && (
         <div className="card">
@@ -372,6 +372,16 @@ const SettingsPage: React.FC = () => {
                       <option>Never</option>
                     </select>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+              Security
+            </button>
+          </nav>
+        </div>
       {/* Security Settings */}
       {activeTab === 'security' && (
         <div className="card">
@@ -478,27 +488,17 @@ const SettingsPage: React.FC = () => {
           </div>
         </div>
       )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-        </div>
-      )}
-                      <option>OpenStreetMap</option>
-                      <option>Satellite</option>
-                      <option>Topographic</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
 
 export default SettingsPage;
+      </div>
+  return (
+    <div>
+      <div className="mb-6">
+        <h1 className="text-2xl font-bold text-gray-900">Settings</h1>
+        <p className="mt-1 text-sm text-gray-500">
+          Manage your account preferences and system settings
+        </p>
+      </div>
