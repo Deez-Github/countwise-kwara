@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String?
+  role      String   @default("user") // "admin" | "user" | "verifier"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Opposite relations
+  submittedPopulationRecords PopulationRecord[] @relation("SubmittedBy")
+  verifiedPopulationRecords  PopulationRecord[] @relation("VerifiedBy")
+  submittedSubmissions       Submission[]       @relation("SubmittedBySubmission")
+  reviewedSubmissions        Submission[]       @relation("ReviewedBy")
+}
+
+model LGA {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+  wards       Ward[]   @relation("LGA_Wards")
+  boundaries  String?  // GeoJSON or similar format
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Ward {
+  id          Int      @id @default(autoincrement())
+  name        String
+  lgaId       Int
+  lga         LGA      @relation(fields: [lgaId], references: [id], name: "LGA_Wards")
+  boundaries  String?  // GeoJSON or similar format
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([name, lgaId])
+  
+  // Opposite relations
+  populationRecords PopulationRecord[] @relation("Ward_Population")
+}
+
+model DataSource {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+  url         String?
+  type        String   // "GRID3", "WorldPop", "Census", etc.
+  lastUpdated DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Opposite relations
+  populationRecords PopulationRecord[] @relation("DataSource_Population")
+}
+
+model PopulationRecord {
+  id              Int        @id @default(autoincrement())
+  wardId          Int
+  ward            Ward       @relation(fields: [wardId], references: [id], name: "Ward_Population")
+  dataSourceId    Int
+  dataSource      DataSource @relation(fields: [dataSourceId], references: [id], name: "DataSource_Population")
+  year            Int
+  population      Int
+  maleCount       Int?
+  femaleCount     Int?
+  age0to14        Int?
+  age15to64       Int?
+  age65plus       Int?
+  notes           String?
+  submittedById   Int
+  submittedBy     User       @relation(fields: [submittedById], references: [id], name: "SubmittedBy")
+  verified        Boolean    @default(false)
+  verifiedById    Int?
+  verifiedBy      User?      @relation(fields: [verifiedById], references: [id], name: "VerifiedBy")
+  verificationNotes String?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+}
+
+model Submission {
+  id          Int        @id @default(autoincrement())
+  title       String
+  description String?
+  fileUrl     String?
+  data        String?    // JSON data
+  submittedById Int
+  submittedBy User       @relation(fields: [submittedById], references: [id], name: "SubmittedBySubmission")
+  status      String     @default("pending") // "pending" | "approved" | "rejected"
+  reviewedById Int?
+  reviewedBy   User?     @relation(fields: [reviewedById], references: [id], name: "ReviewedBy")
+  reviewNotes  String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
