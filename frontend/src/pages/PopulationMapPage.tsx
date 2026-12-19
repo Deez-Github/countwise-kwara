@@ -52,23 +52,13 @@ const PopulationMapPage: React.FC = () => {
               </select>
             </div>
 
-            <div className="flex items-end">
-              <button className="btn btn-secondary flex items-center w-full">
-                <FunnelIcon className="h-5 w-5 mr-2" />
-                Apply Filters
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Map Container */}
       <div className="card">
         <div className="card-header">
           <h3 className="card-title">Population Distribution Map</h3>
         </div>
         <div className="card-body">
-          <div className="map-container bg-gray-100 flex items-center justify-center">
+          <div className="map-container bg-gray-100 flex items-center justify-center" style={{ height: '500px' }}>
             <div className="text-center">
               <MapPinIcon className="h-16 w-16 text-gray-400 mx-auto mb-4" />
               <h3 className="text-lg font-medium text-gray-900 mb-2">Interactive Population Map</h3>
@@ -77,6 +67,35 @@ const PopulationMapPage: React.FC = () => {
               </p>
               <button className="btn btn-primary">
                 Upload GeoJSON Boundaries
+              </button>
+            </div>
+          </div>
+          
+          {/* Map Legend */}
+          <div className="mt-6">
+            <h4 className="text-sm font-medium text-gray-900 mb-3">Map Legend</h4>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="flex items-center">
+                <div className="w-4 h-4 bg-blue-500 rounded mr-2"></div>
+                <span className="text-sm text-gray-600">High Population Density</span>
+              </div>
+              <div className="flex items-center">
+                <div className="w-4 h-4 bg-green-500 rounded mr-2"></div>
+                <span className="text-sm text-gray-600">Medium Population Density</span>
+              </div>
+              <div className="flex items-center">
+                <div className="w-4 h-4 bg-yellow-500 rounded mr-2"></div>
+                <span className="text-sm text-gray-600">Low Population Density</span>
+              </div>
+              <div className="flex items-center">
+                <div className="w-4 h-4 bg-gray-300 rounded mr-2"></div>
+                <span className="text-sm text-gray-600">No Data Available</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Map Statistics */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
         <div className="card">
@@ -144,30 +163,11 @@ const PopulationMapPage: React.FC = () => {
 };
 
 export default PopulationMapPage;
+            <div className="flex items-end">
+              <button className="btn btn-secondary flex items-center w-full">
+                <FunnelIcon className="h-5 w-5 mr-2" />
+                Apply Filters
               </button>
-            </div>
-          </div>
-          
-          {/* Map Legend */}
-          <div className="mt-6">
-            <h4 className="text-sm font-medium text-gray-900 mb-3">Map Legend</h4>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="flex items-center">
-                <div className="w-4 h-4 bg-blue-500 rounded mr-2"></div>
-                <span className="text-sm text-gray-600">High Population Density</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-4 h-4 bg-green-500 rounded mr-2"></div>
-                <span className="text-sm text-gray-600">Medium Population Density</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-4 h-4 bg-yellow-500 rounded mr-2"></div>
-                <span className="text-sm text-gray-600">Low Population Density</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-4 h-4 bg-gray-300 rounded mr-2"></div>
-                <span className="text-sm text-gray-600">No Data Available</span>
-              </div>
             </div>
           </div>
         </div>

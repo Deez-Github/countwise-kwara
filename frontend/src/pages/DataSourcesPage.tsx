@@ -47,11 +47,6 @@ const DataSourcesPage: React.FC = () => {
       status: 'Archived'
     }
   ];
-
-  return (
-    <div>
-      <div className="mb-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
       {/* Search and Import */}
       <div className="card mb-6">
         <div className="card-body">
@@ -74,23 +69,6 @@ const DataSourcesPage: React.FC = () => {
                 Import Data Source
               </button>
             </div>
-          </div>
-        </div>
-      </div>
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">Data Sources</h1>
-            <p className="mt-1 text-sm text-gray-500">
-              Manage and catalog population data sources
-            </p>
-          </div>
-          <div className="mt-4 sm:mt-0">
-            <button className="btn btn-primary flex items-center">
-              <PlusIcon className="h-5 w-5 mr-2" />
-              Add New Source
-            </button>
-          </div>
-        </div>
-      </div>
           </div>
         </div>
       </div>
@@ -139,14 +117,6 @@ const DataSourcesPage: React.FC = () => {
                       </button>
                       <button className="text-blue-600 hover:text-blue-900">
                         Import
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
           {/* Pagination */}
           <div className="flex items-center justify-between border-t border-gray-200 bg-white px-4 py-3 sm:px-6">
             <div className="flex flex-1 justify-between sm:hidden">
@@ -204,3 +174,29 @@ const DataSourcesPage: React.FC = () => {
 };
 
 export default DataSourcesPage;
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+  return (
+    <div>
+      <div className="mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900">Data Sources</h1>
+            <p className="mt-1 text-sm text-gray-500">
+              Manage and catalog population data sources
+            </p>
+          </div>
+          <div className="mt-4 sm:mt-0">
+            <button className="btn btn-primary flex items-center">
+              <PlusIcon className="h-5 w-5 mr-2" />
+              Add New Source
+            </button>
+          </div>
+        </div>
+      </div>

@@ -37,6 +37,21 @@ const PopulationIntelligencePage: React.FC = () => {
       population: 9875,
       concept: 'Population Projection',
       referencePeriod: '2024',
+      source: 'NBS Survey',
+      status: 'Flagged',
+      lastUpdated: '2024-01-05',
+    },
+  ];
+
+  const lgas = ['Ilorin West', 'Ilorin East', 'Ilorin South'];
+  const wards = ['Gbagada', 'Oke-Arin', 'Ajikobi', 'Sarakiri', 'Olorunsogo'];
+
+  return (
+    <div>
+      <div className="mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900">Population Intelligence</h1>
       {/* Filters */}
       <div className="card mb-6">
         <div className="card-body">
@@ -77,11 +92,6 @@ const PopulationIntelligencePage: React.FC = () => {
                 onChange={(e) => setFilterWard(e.target.value)}
               >
                 <option value="">All Wards</option>
-                {wards.map((ward) => (
-                  <option key={ward} value={ward}>{ward}</option>
-                ))}
-              </select>
-            </div>
       {/* Population Records Table */}
       <div className="card">
         <div className="card-header">
@@ -167,6 +177,11 @@ const PopulationIntelligencePage: React.FC = () => {
 };
 
 export default PopulationIntelligencePage;
+                {wards.map((ward) => (
+                  <option key={ward} value={ward}>{ward}</option>
+                ))}
+              </select>
+            </div>
 
             <div className="flex items-end">
               <button className="btn btn-secondary flex items-center w-full">
@@ -177,21 +192,6 @@ export default PopulationIntelligencePage;
           </div>
         </div>
       </div>
-      source: 'NBS Survey',
-      status: 'Flagged',
-      lastUpdated: '2024-01-05',
-    },
-  ];
-
-  const lgas = ['Ilorin West', 'Ilorin East', 'Ilorin South'];
-  const wards = ['Gbagada', 'Oke-Arin', 'Ajikobi', 'Sarakiri', 'Olorunsogo'];
-
-  return (
-    <div>
-      <div className="mb-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">Population Intelligence</h1>
             <p className="mt-1 text-sm text-gray-500">
               Manage and analyze population data records
             </p>

@@ -72,16 +72,6 @@ const VerificationCentrePage: React.FC = () => {
     }
   };
 
-  return (
-    <div>
-      <div className="mb-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">Verification Centre</h1>
-            <p className="mt-1 text-sm text-gray-500">
-              Review and approve community-submitted population data
-            </p>
-          </div>
       {/* Verification Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
         <div className="card">
@@ -151,26 +141,6 @@ const VerificationCentrePage: React.FC = () => {
               }`}
             >
               Pending Reviews (2)
-            </button>
-            <button
-              onClick={() => setActiveTab('completed')}
-              className={`whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium ${
-                activeTab === 'completed'
-                  ? 'border-primary-500 text-primary-600'
-                  : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
-              }`}
-            >
-              Completed Reviews (15)
-            </button>
-            <button
-              onClick={() => setActiveTab('my-reviews')}
-              className={`whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium ${
-                activeTab === 'my-reviews'
-                  ? 'border-primary-500 text-primary-600'
-                  : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
-              }`}
-            >
-              My Reviews
             </button>
       {/* Pending Reviews Tab */}
       {activeTab === 'pending' && (
@@ -302,6 +272,18 @@ const VerificationCentrePage: React.FC = () => {
                       <td className="table-td">{review.reviewedBy}</td>
                       <td className="table-td">
                         <button className="btn btn-secondary btn-sm">
+                          View Details
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* My Reviews Tab */}
       {activeTab === 'my-reviews' && (
         <div className="card">
@@ -327,21 +309,40 @@ const VerificationCentrePage: React.FC = () => {
 };
 
 export default VerificationCentrePage;
-                          View Details
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
         </div>
       )}
-        </div>
-      )}
+            <button
+              onClick={() => setActiveTab('completed')}
+              className={`whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium ${
+                activeTab === 'completed'
+                  ? 'border-primary-500 text-primary-600'
+                  : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
+              }`}
+            >
+              Completed Reviews (15)
+            </button>
+            <button
+              onClick={() => setActiveTab('my-reviews')}
+              className={`whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium ${
+                activeTab === 'my-reviews'
+                  ? 'border-primary-500 text-primary-600'
+                  : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
+              }`}
+            >
+              My Reviews
+            </button>
           </nav>
         </div>
       </div>
+  return (
+    <div>
+      <div className="mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900">Verification Centre</h1>
+            <p className="mt-1 text-sm text-gray-500">
+              Review and approve community-submitted population data
+            </p>
+          </div>
         </div>
       </div>

@@ -52,6 +52,11 @@ const FieldProofAIPage: React.FC = () => {
           <div>
             <h1 className="text-2xl font-bold text-gray-900">FieldProof AI</h1>
             <p className="mt-1 text-sm text-gray-500">
+              AI-powered data analysis and validation assistant
+            </p>
+          </div>
+        </div>
+      </div>
       {/* AI Assistant Overview */}
       <div className="card mb-6">
         <div className="card-body">
@@ -87,20 +92,6 @@ const FieldProofAIPage: React.FC = () => {
                   <ChatBubbleLeftIcon className="h-4 w-4 text-gray-400 mt-0.5 mr-2 flex-shrink-0" />
                   <span className="text-sm text-gray-700">{sample}</span>
                 </div>
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-              AI-powered data analysis and validation assistant
-            </p>
-          </div>
-        </div>
-      </div>
-          </div>
-        </div>
-      </div>
-
       {/* Chat Interface */}
       <div className="card">
         <div className="card-header">
@@ -217,3 +208,8 @@ const FieldProofAIPage: React.FC = () => {
 };
 
 export default FieldProofAIPage;
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>

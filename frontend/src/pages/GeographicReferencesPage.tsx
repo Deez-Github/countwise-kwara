@@ -62,14 +62,6 @@ const GeographicReferencesPage: React.FC = () => {
                 activeTab === 'communities'
                   ? 'border-primary-500 text-primary-600'
                   : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
-              }`}
-            >
-              Communities (142)
-            </button>
-          </nav>
-        </div>
-      </div>
-
       {/* LGA Tab Content */}
       {activeTab === 'lgas' && (
         <div className="card">
@@ -92,6 +84,36 @@ const GeographicReferencesPage: React.FC = () => {
                     <th className="table-th">Name</th>
                     <th className="table-th">State</th>
                     <th className="table-th">Wards</th>
+                    <th className="table-th">Status</th>
+                    <th className="table-th">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200">
+                  {lgas.map((lga) => (
+                    <tr key={lga.id} className="hover:bg-gray-50">
+                      <td className="table-td font-medium">{lga.name}</td>
+                      <td className="table-td">{lga.state}</td>
+                      <td className="table-td">{lga.wards}</td>
+                      <td className="table-td">
+                        <span className="badge badge-approved">{lga.status}</span>
+                      </td>
+                      <td className="table-td">
+                        <button className="text-primary-600 hover:text-primary-900 mr-3">
+                          View
+                        </button>
+                        <button className="text-blue-600 hover:text-blue-900">
+                          Edit
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Wards Tab Content */}
       {activeTab === 'wards' && (
         <div className="card">
@@ -177,35 +199,13 @@ const GeographicReferencesPage: React.FC = () => {
 };
 
 export default GeographicReferencesPage;
-                    <th className="table-th">Status</th>
-                    <th className="table-th">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-200">
-                  {lgas.map((lga) => (
-                    <tr key={lga.id} className="hover:bg-gray-50">
-                      <td className="table-td font-medium">{lga.name}</td>
-                      <td className="table-td">{lga.state}</td>
-                      <td className="table-td">{lga.wards}</td>
-                      <td className="table-td">
-                        <span className="badge badge-approved">{lga.status}</span>
-                      </td>
-                      <td className="table-td">
-                        <button className="text-primary-600 hover:text-primary-900 mr-3">
-                          View
-                        </button>
-                        <button className="text-blue-600 hover:text-blue-900">
-                          Edit
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+              }`}
+            >
+              Communities (142)
+            </button>
+          </nav>
         </div>
-      )}
+      </div>
           </div>
         </div>
       </div>
