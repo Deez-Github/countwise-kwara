@@ -1,33 +1,13 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
-import MainLayout from './layouts/MainLayout';
-import DashboardPage from './pages/DashboardPage';
-import PopulationIntelligencePage from './pages/PopulationIntelligencePage';
-import PopulationMapPage from './pages/PopulationMapPage';
-import GeographicReferencesPage from './pages/GeographicReferencesPage';
-import DataSourcesPage from './pages/DataSourcesPage';
-import CommunitySubmissionsPage from './pages/CommunitySubmissionsPage';
-import FieldProofAIPage from './pages/FieldProofAIPage';
-import VerificationCentrePage from './pages/VerificationCentrePage';
-import ReportsPage from './pages/ReportsPage';
-import SettingsPage from './pages/SettingsPage';
 
 const App: React.FC = () => {
   return (
-    <MainLayout>
-      <Routes>
-        <Route path="/" element={<DashboardPage />} />
-        <Route path="/population-intelligence" element={<PopulationIntelligencePage />} />
-        <Route path="/population-map" element={<PopulationMapPage />} />
-        <Route path="/geographic-references" element={<GeographicReferencesPage />} />
-        <Route path="/data-sources" element={<DataSourcesPage />} />
-        <Route path="/community-submissions" element={<CommunitySubmissionsPage />} />
-        <Route path="/fieldproof-ai" element={<FieldProofAIPage />} />
-        <Route path="/verification-centre" element={<VerificationCentrePage />} />
-        <Route path="/reports" element={<ReportsPage />} />
-        <Route path="/settings" element={<SettingsPage />} />
-      </Routes>
-    </MainLayout>
+    <div className="container mx-auto p-4">
+      <div className="card">
+        <h1 className="text-2xl font-bold text-gray-900">CountWise Kwara</h1>
+        <p className="mt-2 text-gray-600">Application is running successfully!</p>
+      </div>
+    </div>
   );
 };
 

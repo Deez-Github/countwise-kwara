@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CountWise Kwara - MVP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <div class="max-w-6xl mx-auto p-6">
+        <header class="bg-white rounded-lg shadow p-6 mb-6">
+            <h1 class="text-3xl font-bold text-gray-900">CountWise Kwara</h1>
+            <p class="text-gray-600">AI-Powered Population Intelligence for Kwara State</p>
+        </header>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div class="bg-white rounded-lg shadow p-4">
+                <h3 class="font-medium text-gray-600">Ilorin West</h3>
+                <p class="text-2xl font-bold">180,000</p>
+                <p class="text-sm text-gray-500">Demo data</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-4">
+                <h3 class="font-medium text-gray-600">Ilorin East</h3>
+                <p class="text-2xl font-bold">165,000</p>
+                <p class="text-sm text-gray-500">Demo data</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-4">
+                <h3 class="font-medium text-gray-600">Ilorin South</h3>
+                <p class="text-2xl font-bold">155,000</p>
+                <p class="text-sm text-gray-500">Demo data</p>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Data Submission</h2>
+            <form class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">LGA</label>
+                    <select class="w-full rounded border-gray-300">
+                        <option>Select LGA</option>
+                        <option>Ilorin West</option>
+                        <option>Ilorin East</option>
+                        <option>Ilorin South</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Population</label>
+                    <input type="number" placeholder="Enter population" class="w-full rounded border-gray-300">
+                </div>
+                <button type="button" class="bg-blue-600 text-white px-4 py-2 rounded">
+                    Submit Data
+                </button>
+            </form>
+        </div>
+        
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <h3 class="font-medium text-blue-800">Demonstration Mode</h3>
+            <p class="text-sm text-blue-700">
+                This is a working MVP demonstrating CountWise Kwara capabilities.
+                All data is for demonstration purposes only.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
