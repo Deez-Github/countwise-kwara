@@ -223,7 +223,7 @@ export const compareRecords = async (req: Request, res: Response) => {
     const records = req.body.records;
     
     // Simple record comparison logic
-    const discrepancies = [];
+    const discrepancies: Array<{ field: string; values: any[]; difference: number }> = [];
     const comparison = 'Record comparison analysis completed';
     
     if (records && Array.isArray(records) && records.length > 1) {
@@ -266,8 +266,8 @@ export const detectDuplicates = async (req: Request, res: Response) => {
     const records = req.body.records;
     
     // Simple duplicate detection logic
-    const duplicates = [];
-    const potentialDuplicates = [];
+    const duplicates: any[] = [];
+    const potentialDuplicates: any[] = [];
     
     if (records && Array.isArray(records)) {
       // Group records by ward and year to find potential duplicates

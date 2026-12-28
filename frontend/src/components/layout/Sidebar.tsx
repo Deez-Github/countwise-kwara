@@ -5,14 +5,13 @@ import {
   ChartBarIcon,
   MapIcon,
   GlobeAltIcon,
-  DatabaseIcon,
+  CircleStackIcon,
   DocumentDuplicateIcon,
   LightBulbIcon,
   ShieldCheckIcon,
-  DocumentReportIcon,
+  DocumentChartBarIcon,
   CogIcon,
-  XMarkIcon,
-  Bars3Icon
+  XMarkIcon
 } from '@heroicons/react/24/outline';
 
 interface SidebarProps {
@@ -25,11 +24,11 @@ const navigation = [
   { name: 'Population Intelligence', href: '/population-intelligence', icon: ChartBarIcon },
   { name: 'Population Map', href: '/population-map', icon: MapIcon },
   { name: 'Geographic References', href: '/geographic-references', icon: GlobeAltIcon },
-  { name: 'Data Sources', href: '/data-sources', icon: DatabaseIcon },
+  { name: 'Data Sources', href: '/data-sources', icon: CircleStackIcon },
   { name: 'Community Submissions', href: '/community-submissions', icon: DocumentDuplicateIcon },
   { name: 'FieldProof AI', href: '/fieldproof-ai', icon: LightBulbIcon },
   { name: 'Verification Centre', href: '/verification-centre', icon: ShieldCheckIcon },
-  { name: 'Reports', href: '/reports', icon: DocumentReportIcon },
+  { name: 'Reports', href: '/reports', icon: DocumentChartBarIcon },
   { name: 'Settings', href: '/settings', icon: CogIcon },
 ];
 
