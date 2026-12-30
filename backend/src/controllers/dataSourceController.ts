@@ -1,39 +1,17 @@
 import { Request, Response } from 'express';
+import prisma from '../lib/prisma';
 
 /**
  * Get all data sources
  * @param req Express Request
  * @param res Express Response
  */
-export const getDataSources = async (req: Request, res: Response) => {
+export const getDataSources = async (req: Request, res: Response): Promise<any> => {
   try {
-    // TODO: Implement actual data sources fetching logic
-    const sources = [
-      {
-        id: 1,
-        name: 'GRID3 Nigeria',
-        url: 'https://grid3.org/geospatial-data-nigeria',
-        description: 'Geospatial data for Nigeria'
-      },
-      {
-        id: 2,
-        name: 'WorldPop',
-        url: 'https://www.worldpop.org/',
-        description: 'Global population data'
-      },
-      {
-        id: 3,
-        name: 'National Bureau of Statistics',
-        url: 'https://www.nigerianstat.gov.ng/',
-        description: 'Official Nigerian statistics'
-      },
-      {
-        id: 4,
-        name: 'National Population Commission',
-        url: 'https://nationalpopulation.gov.ng/',
-        description: 'Official population commission data'
-      }
-    ];
+    const sources = await prisma.dataSource.findMany({
+      include: { _count: { select: { populationRecords: true } } },
+      orderBy: { name: 'asc' }
+    });
 
     res.status(200).json({
       success: true,
@@ -43,7 +21,7 @@ export const getDataSources = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to fetch data sources',
-      message: (error as Error).message
+      message: 'Data sources are temporarily unavailable'
     });
   }
 };
@@ -53,7 +31,7 @@ export const getDataSources = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const getDataSourceById = async (req: Request, res: Response) => {
+export const getDataSourceById = async (req: Request, res: Response): Promise<any> => {
   try {
     const { id } = req.params;
     
@@ -75,7 +53,7 @@ export const getDataSourceById = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to fetch data source',
-      message: (error as Error).message
+      message: 'Data source is temporarily unavailable'
     });
   }
 };
@@ -85,10 +63,22 @@ export const getDataSourceById = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const createDataSource = async (req: Request, res: Response) => {
+export const createDataSource = async (req: Request, res: Response): Promise<any> => {
   try {
-    // TODO: Implement actual data source creation logic
-    const source = req.body;
+    const source = await prisma.dataSource.create({
+      data: {
+        name: req.body.name,
+        description: req.body.description,
+        url: req.body.url,
+        type: req.body.type,
+        referencePeriod: req.body.referencePeriod,
+        methodology: req.body.methodology,
+        geographicResolution: req.body.geographicResolution,
+        datasetVersion: req.body.datasetVersion,
+        importedAt: req.body.importedAt ? new Date(req.body.importedAt) : null,
+        verificationStatus: req.body.verificationStatus || 'unverified'
+      }
+    });
 
     res.status(201).json({
       success: true,
@@ -99,7 +89,7 @@ export const createDataSource = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to create data source',
-      message: (error as Error).message
+      message: 'Data source could not be created'
     });
   }
 };
@@ -109,7 +99,7 @@ export const createDataSource = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const updateDataSource = async (req: Request, res: Response) => {
+export const updateDataSource = async (req: Request, res: Response): Promise<any> => {
   try {
     const { id } = req.params;
     const updates = req.body;
@@ -124,7 +114,7 @@ export const updateDataSource = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to update data source',
-      message: (error as Error).message
+      message: 'Data source could not be updated'
     });
   }
 };
@@ -134,7 +124,7 @@ export const updateDataSource = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const deleteDataSource = async (req: Request, res: Response) => {
+export const deleteDataSource = async (req: Request, res: Response): Promise<any> => {
   try {
     const { id } = req.params;
 
@@ -148,7 +138,7 @@ export const deleteDataSource = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to delete data source',
-      message: (error as Error).message
+      message: 'Data source could not be deleted'
     });
   }
 };
@@ -158,7 +148,7 @@ export const deleteDataSource = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const importDataSource = async (req: Request, res: Response) => {
+export const importDataSource = async (req: Request, res: Response): Promise<any> => {
   try {
     // TODO: Implement actual data source import logic
     const file = req.file;
@@ -178,7 +168,7 @@ export const importDataSource = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to import data source',
-      message: (error as Error).message
+      message: 'Data source file could not be imported'
     });
   }
 };

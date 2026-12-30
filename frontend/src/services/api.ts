@@ -47,17 +47,17 @@ export const dashboardApi = {
 // Geographic API
 export const geographicApi = {
   getLGAs: () => api.get('/api/geographic/lgas'),
-  getWards: () => api.get('/api/geographic/wards'),
-  getLGA: (id: string) => api.get(`/api/geographic/lga/${id}`),
+  getWards: (lgaId?: string) => api.get('/api/geographic/wards', { params: lgaId ? { lgaId } : undefined }),
+  getLGA: (id: string) => api.get(`/api/geographic/lgas/${id}`),
 };
 
 // Population API
 export const populationApi = {
-  getRecords: () => api.get('/api/population/records'),
-  getRecord: (id: string) => api.get(`/api/population/record/${id}`),
-  createRecord: (data: any) => api.post('/api/population/records', data),
-  updateRecord: (id: string, data: any) => api.put(`/api/population/record/${id}`, data),
-  deleteRecord: (id: string) => api.delete(`/api/population/record/${id}`),
+  getRecords: (params?: Record<string, string>) => api.get('/api/population', { params }),
+  getRecord: (id: string) => api.get(`/api/population/${id}`),
+  createRecord: (data: any) => api.post('/api/population', data),
+  updateRecord: (id: string, data: any) => api.put(`/api/population/${id}`, data),
+  deleteRecord: (id: string) => api.delete(`/api/population/${id}`),
 };
 
 // Data Source API
@@ -86,4 +86,12 @@ export const verificationApi = {
   getPending: () => api.get('/api/verification/pending'),
   approve: (id: string) => api.post(`/api/verification/approve/${id}`),
   reject: (id: string) => api.post(`/api/verification/reject/${id}`),
+};
+
+export const reportApi = {
+  population: () => api.post('/api/reports/population'),
+  coverage: () => api.post('/api/reports/coverage'),
+  quality: () => api.post('/api/reports/quality'),
+  activity: () => api.post('/api/reports/activity'),
+  exportCsv: () => api.get('/api/reports/export/csv', { responseType: 'blob' })
 };

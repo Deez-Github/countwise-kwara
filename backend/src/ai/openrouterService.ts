@@ -70,7 +70,10 @@ export class OpenRouterService {
 
       return response.data.choices[0].message.content;
     } catch (error) {
-      console.error('OpenRouter API Error:', error);
+      console.error(
+        'OpenRouter API request failed:',
+        axios.isAxiosError(error) ? { code: error.code, status: error.response?.status } : 'Unexpected error'
+      );
       throw new Error('Failed to get response from AI service');
     }
   }

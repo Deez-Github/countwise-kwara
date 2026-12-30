@@ -24,6 +24,7 @@ import { notFound } from './middleware/notFound';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+app.set('trust proxy', 1);
 
 // CORS configuration for production
 const corsOptions = {
@@ -35,7 +36,7 @@ const corsOptions = {
 // Security middleware
 app.use(helmet());
 app.use(cors(corsOptions));
-app.use(json({ limit: '50mb' }));
+app.use(json({ limit: '2mb' }));
 
 // Logging middleware
 app.use((req, res, next) => {

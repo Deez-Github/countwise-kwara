@@ -1,4 +1,5 @@
 import express from 'express';
+import { authenticateToken, requireRole } from '../middleware/auth';
 import { 
   getStates,
   getLGAs,
@@ -39,7 +40,7 @@ router.get('/lgas/:id', getLGAById);
  * @desc Create new LGA
  * @access Private/Admin
  */
-router.post('/lgas', createLGA);
+router.post('/lgas', authenticateToken, requireRole(['admin']), createLGA);
 
 /**
  * @route GET /api/geographic/wards
@@ -60,7 +61,7 @@ router.get('/wards/:id', getWardById);
  * @desc Create new ward
  * @access Private/Admin
  */
-router.post('/wards', createWard);
+router.post('/wards', authenticateToken, requireRole(['admin']), createWard);
 
 /**
  * @route GET /api/geographic/communities
@@ -74,6 +75,6 @@ router.get('/communities', getCommunities);
  * @desc Upload GeoJSON boundaries
  * @access Private/Admin
  */
-router.post('/upload-geojson', uploadGeoJSON);
+router.post('/upload-geojson', authenticateToken, requireRole(['admin']), uploadGeoJSON);
 
 export default router;

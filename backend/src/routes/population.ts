@@ -1,4 +1,5 @@
 import express from 'express';
+import { authenticateToken, requireRole } from '../middleware/auth';
 import { 
   getPopulationRecords, 
   getPopulationRecordById, 
@@ -29,21 +30,21 @@ router.get('/:id', getPopulationRecordById);
  * @desc Create new population record
  * @access Private/Admin
  */
-router.post('/', createPopulationRecord);
+router.post('/', authenticateToken, requireRole(['admin', 'verifier']), createPopulationRecord);
 
 /**
  * @route PUT /api/population/:id
  * @desc Update population record
  * @access Private/Admin
  */
-router.put('/:id', updatePopulationRecord);
+router.put('/:id', authenticateToken, requireRole(['admin', 'verifier']), updatePopulationRecord);
 
 /**
  * @route DELETE /api/population/:id
  * @desc Delete population record
  * @access Private/Admin
  */
-router.delete('/:id', deletePopulationRecord);
+router.delete('/:id', authenticateToken, requireRole(['admin']), deletePopulationRecord);
 
 /**
  * @route GET /api/population/compare/:source1/:source2

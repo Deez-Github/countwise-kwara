@@ -5,10 +5,10 @@ import { Request, Response } from 'express';
  * @param req Express Request
  * @param res Express Response
  */
-export const getPendingReviews = async (req: Request, res: Response) => {
+export const getPendingReviews = async (req: Request, res: Response): Promise<any> => {
   try {
     // TODO: Implement actual pending reviews fetching logic
-    const reviews = [];
+    const reviews: any[] = [];
 
     res.status(200).json({
       success: true,
@@ -18,7 +18,7 @@ export const getPendingReviews = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to fetch pending reviews',
-      message: (error as Error).message
+      message: 'Pending reviews are temporarily unavailable'
     });
   }
 };
@@ -28,10 +28,10 @@ export const getPendingReviews = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const getReviewTasks = async (req: Request, res: Response) => {
+export const getReviewTasks = async (req: Request, res: Response): Promise<any> => {
   try {
     // TODO: Implement actual review tasks fetching logic
-    const tasks = [];
+    const tasks: any[] = [];
 
     res.status(200).json({
       success: true,
@@ -41,7 +41,7 @@ export const getReviewTasks = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to fetch review tasks',
-      message: (error as Error).message
+      message: 'Review tasks are temporarily unavailable'
     });
   }
 };
@@ -51,7 +51,7 @@ export const getReviewTasks = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const createReviewTask = async (req: Request, res: Response) => {
+export const createReviewTask = async (req: Request, res: Response): Promise<any> => {
   try {
     // TODO: Implement actual review task creation logic
     const task = req.body;
@@ -65,7 +65,7 @@ export const createReviewTask = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to create review task',
-      message: (error as Error).message
+      message: 'Review task could not be created'
     });
   }
 };
@@ -75,7 +75,7 @@ export const createReviewTask = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const updateReviewTask = async (req: Request, res: Response) => {
+export const updateReviewTask = async (req: Request, res: Response): Promise<any> => {
   try {
     const { id } = req.params;
     const updates = req.body;
@@ -90,7 +90,7 @@ export const updateReviewTask = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to update review task',
-      message: (error as Error).message
+      message: 'Review task could not be updated'
     });
   }
 };
@@ -100,10 +100,10 @@ export const updateReviewTask = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const getReviewHistory = async (req: Request, res: Response) => {
+export const getReviewHistory = async (req: Request, res: Response): Promise<any> => {
   try {
     // TODO: Implement actual review history fetching logic
-    const history = [];
+    const history: any[] = [];
 
     res.status(200).json({
       success: true,
@@ -113,7 +113,7 @@ export const getReviewHistory = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to fetch review history',
-      message: (error as Error).message
+      message: 'Review history is temporarily unavailable'
     });
   }
 };
@@ -123,7 +123,7 @@ export const getReviewHistory = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const approveSubmission = async (req: Request, res: Response) => {
+export const approveSubmission = async (req: Request, res: Response): Promise<any> => {
   try {
     const { submissionId } = req.params;
 
@@ -137,7 +137,7 @@ export const approveSubmission = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to approve submission',
-      message: (error as Error).message
+      message: 'Submission approval could not be completed'
     });
   }
 };
@@ -147,7 +147,7 @@ export const approveSubmission = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const rejectSubmission = async (req: Request, res: Response) => {
+export const rejectSubmission = async (req: Request, res: Response): Promise<any> => {
   try {
     const { submissionId } = req.params;
 
@@ -161,7 +161,7 @@ export const rejectSubmission = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to reject submission',
-      message: (error as Error).message
+      message: 'Submission rejection could not be completed'
     });
   }
 };
@@ -171,7 +171,7 @@ export const rejectSubmission = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const requestClarification = async (req: Request, res: Response) => {
+export const requestClarification = async (req: Request, res: Response): Promise<any> => {
   try {
     const { submissionId } = req.params;
 
@@ -185,7 +185,7 @@ export const requestClarification = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to request clarification',
-      message: (error as Error).message
+      message: 'Clarification request could not be completed'
     });
   }
 };

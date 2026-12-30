@@ -1,4 +1,5 @@
 import express from 'express';
+import { authenticateToken, requireRole } from '../middleware/auth';
 import { 
   getDataSources,
   getDataSourceById,
@@ -29,27 +30,27 @@ router.get('/:id', getDataSourceById);
  * @desc Create new data source
  * @access Private/Admin
  */
-router.post('/', createDataSource);
+router.post('/', authenticateToken, requireRole(['admin']), createDataSource);
 
 /**
  * @route PUT /api/datasources/:id
  * @desc Update data source
  * @access Private/Admin
  */
-router.put('/:id', updateDataSource);
+router.put('/:id', authenticateToken, requireRole(['admin']), updateDataSource);
 
 /**
  * @route DELETE /api/datasources/:id
  * @desc Delete data source
  * @access Private/Admin
  */
-router.delete('/:id', deleteDataSource);
+router.delete('/:id', authenticateToken, requireRole(['admin']), deleteDataSource);
 
 /**
  * @route POST /api/datasources/import
  * @desc Import data source from file
  * @access Private/Admin
  */
-router.post('/import', importDataSource);
+router.post('/import', authenticateToken, requireRole(['admin']), importDataSource);
 
 export default router;

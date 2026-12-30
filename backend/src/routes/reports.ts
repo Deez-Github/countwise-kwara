@@ -1,4 +1,5 @@
 import express from 'express';
+import { authenticateToken, requireRole } from '../middleware/auth';
 import { 
   generatePopulationReport,
   generateCoverageReport,
@@ -8,40 +9,41 @@ import {
 } from '../controllers/reportController';
 
 const router = express.Router();
+const reportAccess = [authenticateToken, requireRole(['admin', 'verifier'])];
 
 /**
  * @route POST /api/reports/population
  * @desc Generate population report
- * @access Public
+ * @access Private/Admin or Verifier
  */
-router.post('/population', generatePopulationReport);
+router.post('/population', ...reportAccess, generatePopulationReport);
 
 /**
  * @route POST /api/reports/coverage
  * @desc Generate geographic coverage report
- * @access Public
+ * @access Private/Admin or Verifier
  */
-router.post('/coverage', generateCoverageReport);
+router.post('/coverage', ...reportAccess, generateCoverageReport);
 
 /**
  * @route POST /api/reports/quality
  * @desc Generate data quality report
- * @access Public
+ * @access Private/Admin or Verifier
  */
-router.post('/quality', generateQualityReport);
+router.post('/quality', ...reportAccess, generateQualityReport);
 
 /**
  * @route POST /api/reports/activity
  * @desc Generate activity report
- * @access Public
+ * @access Private/Admin or Verifier
  */
-router.post('/activity', generateActivityReport);
+router.post('/activity', ...reportAccess, generateActivityReport);
 
 /**
  * @route GET /api/reports/export/:format
  * @desc Export report in specified format
- * @access Public
+ * @access Private/Admin or Verifier
  */
-router.get('/export/:format', exportReport);
+router.get('/export/:format', ...reportAccess, exportReport);
 
 export default router;

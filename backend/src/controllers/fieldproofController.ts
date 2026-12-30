@@ -68,7 +68,7 @@ export const validateDataset = async (req: Request, res: Response) => {
       try {
         validationResults = await validateWithAI(dataset);
       } catch (error) {
-        console.warn('AI validation failed, falling back to deterministic validation:', error);
+        console.warn('AI validation failed; deterministic validation used:', error instanceof Error ? error.name : 'Unknown error');
         validationResults = await validateDataQuality(dataset);
       }
     } else {
@@ -90,7 +90,7 @@ export const validateDataset = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to validate dataset',
-      message: (error as Error).message
+      message: 'Dataset validation could not be completed'
     });
   }
 };
@@ -122,7 +122,7 @@ export const getValidationResults = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to fetch validation results',
-      message: (error as Error).message
+      message: 'Validation results are temporarily unavailable'
     });
   }
 };
@@ -147,7 +147,7 @@ export const getAIAnalysis = async (req: Request, res: Response) => {
       try {
         analysisResults = await analyzeWithAI(dataset);
       } catch (error) {
-        console.warn('AI analysis failed, falling back to deterministic analysis:', error);
+        console.warn('AI analysis failed; deterministic analysis used:', error instanceof Error ? error.name : 'Unknown error');
         analysisResults = await deterministicAnalysis(dataset);
       }
     } else {
@@ -166,7 +166,7 @@ export const getAIAnalysis = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to perform AI analysis',
-      message: (error as Error).message
+      message: 'Dataset analysis could not be completed'
     });
   }
 };
@@ -251,7 +251,7 @@ export const compareRecords = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to compare records',
-      message: (error as Error).message
+      message: 'Records could not be compared'
     });
   }
 };
@@ -310,7 +310,7 @@ export const detectDuplicates = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to detect duplicates',
-      message: (error as Error).message
+      message: 'Duplicate detection could not be completed'
     });
   }
 };
@@ -353,7 +353,7 @@ export const generateReport = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to generate validation report',
-      message: (error as Error).message
+      message: 'Validation report could not be generated'
     });
   }
 };

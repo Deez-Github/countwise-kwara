@@ -1,43 +1,64 @@
 import { Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
+import prisma from '../lib/prisma';
+import { authenticateCredentials } from '../services/authService';
+import { validationResult } from 'express-validator';
+import { getConfiguredJwtSecret } from '../utils/secrets';
+
+const getJwtSecret = (): string => {
+  const secret = getConfiguredJwtSecret();
+  if (!secret) {
+    throw new Error('JWT_SECRET must be a non-placeholder secret of at least 32 characters');
+  }
+  return secret;
+};
+
+const signToken = (userId: number, role: string): string =>
+  jwt.sign({ userId, role }, getJwtSecret(), { algorithm: 'HS256', expiresIn: '1h' });
 
 /**
  * User login
  * @param req Express Request
  * @param res Express Response
  */
-export const login = async (req: Request, res: Response) => {
+export const login = async (req: Request, res: Response): Promise<any> => {
   try {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ success: false, error: 'Invalid login fields' });
+    }
     const { email, password } = req.body;
+    if (typeof email !== 'string' || typeof password !== 'string') {
+      return res.status(400).json({ success: false, error: 'Email and password are required' });
+    }
 
-    // TODO: Implement actual user authentication logic
-    // This is a placeholder for demonstration
+    const user = await authenticateCredentials(prisma, email, password);
+    if (!user) {
+      return res.status(401).json({ success: false, error: 'Invalid email or password' });
+    }
 
-    // Generate JWT token
-    const token = jwt.sign(
-      { userId: 1, role: 'admin' },
-      process.env.JWT_SECRET || 'fallback_secret',
-      { expiresIn: '24h' }
-    );
+    const token = signToken(user.id, user.role);
 
     res.status(200).json({
       success: true,
       data: {
         token,
         user: {
-          id: 1,
-          email: 'admin@example.com',
-          role: 'admin'
+          id: user.id,
+          email: user.email,
+          name: user.name,
+          role: user.role
         }
       },
       message: 'Login successful'
     });
   } catch (error) {
+    console.error('Login failed:', error instanceof Error ? error.name : 'Unknown error');
     res.status(500).json({
       success: false,
       error: 'Login failed',
-      message: (error as Error).message
+      message: 'Unable to process login at this time'
     });
   }
 };
@@ -47,21 +68,46 @@ export const login = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const register = async (req: Request, res: Response) => {
+export const register = async (req: Request, res: Response): Promise<any> => {
   try {
-    const { email, password, name, role } = req.body;
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ success: false, error: 'Invalid registration fields' });
+    }
+    const { email, password, name } = req.body;
+    if (typeof email !== 'string' || typeof password !== 'string' || password.length < 12) {
+      return res.status(400).json({
+        success: false,
+        error: 'A valid email and a password of at least 12 characters are required'
+      });
+    }
 
-    // TODO: Implement actual user registration logic
+    const normalizedEmail = email.trim().toLowerCase();
+    const existing = await prisma.user.findUnique({ where: { email: normalizedEmail } });
+    if (existing) {
+      return res.status(409).json({ success: false, error: 'An account already exists for this email' });
+    }
+
+    const user = await prisma.user.create({
+      data: {
+        email: normalizedEmail,
+        password: await bcrypt.hash(password, 12),
+        name: typeof name === 'string' ? name.trim() : null,
+        role: 'user'
+      }
+    });
 
     res.status(201).json({
       success: true,
+      data: { id: user.id, email: user.email, name: user.name, role: user.role },
       message: 'User registered successfully'
     });
   } catch (error) {
+    console.error('Registration failed:', error instanceof Error ? error.name : 'Unknown error');
     res.status(500).json({
       success: false,
       error: 'Registration failed',
-      message: (error as Error).message
+      message: 'Unable to process registration at this time'
     });
   }
 };
@@ -71,21 +117,32 @@ export const register = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const refreshToken = async (req: Request, res: Response) => {
+export const refreshToken = async (req: Request, res: Response): Promise<any> => {
   try {
-    // TODO: Implement actual token refresh logic
+    const authHeader = req.headers.authorization;
+    const token = authHeader?.split(' ')[1];
+    if (!token) {
+      return res.status(401).json({ success: false, error: 'Access token required' });
+    }
+    const decoded = jwt.verify(token, getJwtSecret(), { algorithms: ['HS256'] }) as { userId: number; role: string };
+    const user = await prisma.user.findUnique({ where: { id: decoded.userId } });
+    if (!user) {
+      return res.status(401).json({ success: false, error: 'User not found' });
+    }
 
     res.status(200).json({
       success: true,
-      data: {
-        token: 'new_token_here'
-      }
+      data: { token: signToken(user.id, user.role) }
     });
   } catch (error) {
+    if (error instanceof jwt.JsonWebTokenError || error instanceof jwt.TokenExpiredError) {
+      return res.status(401).json({ success: false, error: 'Invalid or expired access token' });
+    }
+    console.error('Token refresh failed:', error instanceof Error ? error.name : 'Unknown error');
     res.status(500).json({
       success: false,
       error: 'Token refresh failed',
-      message: (error as Error).message
+      message: 'Unable to refresh the session'
     });
   }
 };
@@ -95,19 +152,18 @@ export const refreshToken = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const logout = async (req: Request, res: Response) => {
+export const logout = async (req: Request, res: Response): Promise<any> => {
   try {
-    // TODO: Implement actual logout logic (invalidate token if using Redis)
-
-    res.status(200).json({
-      success: true,
-      message: 'Logout successful'
+    res.status(501).json({
+      success: false,
+      error: 'Server-side token revocation is not configured',
+      message: 'Clear the token on the client. This access token remains valid until it expires.'
     });
   } catch (error) {
     res.status(500).json({
       success: false,
       error: 'Logout failed',
-      message: (error as Error).message
+      message: 'Unable to complete logout'
     });
   }
 };
@@ -117,15 +173,18 @@ export const logout = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const getUserProfile = async (req: Request, res: Response) => {
+export const getUserProfile = async (req: Request, res: Response): Promise<any> => {
   try {
-    // TODO: Implement actual user profile fetching logic
-    const user = {
-      id: 1,
-      email: 'admin@example.com',
-      name: 'Administrator',
-      role: 'admin'
-    };
+    if (!req.user) {
+      return res.status(401).json({ success: false, error: 'Authentication required' });
+    }
+    const user = await prisma.user.findUnique({
+      where: { id: req.user.userId },
+      select: { id: true, email: true, name: true, role: true }
+    });
+    if (!user) {
+      return res.status(404).json({ success: false, error: 'User not found' });
+    }
 
     res.status(200).json({
       success: true,
@@ -135,7 +194,7 @@ export const getUserProfile = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to fetch user profile',
-      message: (error as Error).message
+      message: 'Profile data is temporarily unavailable'
     });
   }
 };
@@ -145,11 +204,19 @@ export const getUserProfile = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const updateUserProfile = async (req: Request, res: Response) => {
+export const updateUserProfile = async (req: Request, res: Response): Promise<any> => {
   try {
-    const updates = req.body;
-
-    // TODO: Implement actual user profile update logic
+    if (!req.user) {
+      return res.status(401).json({ success: false, error: 'Authentication required' });
+    }
+    const { name } = req.body;
+    if (typeof name !== 'string') {
+      return res.status(400).json({ success: false, error: 'Name is required' });
+    }
+    await prisma.user.update({
+      where: { id: req.user.userId },
+      data: { name: name.trim() }
+    });
 
     res.status(200).json({
       success: true,
@@ -159,7 +226,7 @@ export const updateUserProfile = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to update profile',
-      message: (error as Error).message
+      message: 'Profile could not be updated'
     });
   }
 };

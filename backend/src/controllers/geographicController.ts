@@ -1,14 +1,15 @@
 import { Request, Response } from 'express';
+import prisma from '../lib/prisma';
 
 /**
  * Get all states
  * @param req Express Request
  * @param res Express Response
  */
-export const getStates = async (req: Request, res: Response) => {
+export const getStates = async (req: Request, res: Response): Promise<any> => {
   try {
     // TODO: Implement actual states fetching logic
-    const states = [];
+    const states: any[] = [];
 
     res.status(200).json({
       success: true,
@@ -18,7 +19,7 @@ export const getStates = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to fetch states',
-      message: (error as Error).message
+      message: 'State references are temporarily unavailable'
     });
   }
 };
@@ -28,14 +29,12 @@ export const getStates = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const getLGAs = async (req: Request, res: Response) => {
+export const getLGAs = async (req: Request, res: Response): Promise<any> => {
   try {
-    // TODO: Implement actual LGAs fetching logic
-    const lgas = [
-      { id: 1, name: 'Ilorin West', state: 'Kwara', wards: 12 },
-      { id: 2, name: 'Ilorin East', state: 'Kwara', wards: 12 },
-      { id: 3, name: 'Ilorin South', state: 'Kwara', wards: 11 }
-    ];
+    const lgas = await prisma.lGA.findMany({
+      include: { _count: { select: { wards: true } } },
+      orderBy: { name: 'asc' }
+    });
 
     res.status(200).json({
       success: true,
@@ -45,7 +44,7 @@ export const getLGAs = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to fetch LGAs',
-      message: (error as Error).message
+      message: 'LGA references are temporarily unavailable'
     });
   }
 };
@@ -55,7 +54,7 @@ export const getLGAs = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const getLGAById = async (req: Request, res: Response) => {
+export const getLGAById = async (req: Request, res: Response): Promise<any> => {
   try {
     const { id } = req.params;
     
@@ -77,7 +76,7 @@ export const getLGAById = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to fetch LGA',
-      message: (error as Error).message
+      message: 'LGA reference is temporarily unavailable'
     });
   }
 };
@@ -87,7 +86,7 @@ export const getLGAById = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const createLGA = async (req: Request, res: Response) => {
+export const createLGA = async (req: Request, res: Response): Promise<any> => {
   try {
     // TODO: Implement actual LGA creation logic
     const lga = req.body;
@@ -101,7 +100,7 @@ export const createLGA = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to create LGA',
-      message: (error as Error).message
+      message: 'LGA reference could not be created'
     });
   }
 };
@@ -111,10 +110,14 @@ export const createLGA = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const getWards = async (req: Request, res: Response) => {
+export const getWards = async (req: Request, res: Response): Promise<any> => {
   try {
-    // TODO: Implement actual wards fetching logic
-    const wards = [];
+    const where = req.query.lgaId ? { lgaId: Number(req.query.lgaId) } : undefined;
+    const wards = await prisma.ward.findMany({
+      where,
+      include: { lga: true },
+      orderBy: [{ lgaId: 'asc' }, { name: 'asc' }]
+    });
 
     res.status(200).json({
       success: true,
@@ -124,7 +127,7 @@ export const getWards = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to fetch wards',
-      message: (error as Error).message
+      message: 'Ward references are temporarily unavailable'
     });
   }
 };
@@ -134,7 +137,7 @@ export const getWards = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const getWardById = async (req: Request, res: Response) => {
+export const getWardById = async (req: Request, res: Response): Promise<any> => {
   try {
     const { id } = req.params;
     
@@ -156,7 +159,7 @@ export const getWardById = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to fetch ward',
-      message: (error as Error).message
+      message: 'Ward reference is temporarily unavailable'
     });
   }
 };
@@ -166,7 +169,7 @@ export const getWardById = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const createWard = async (req: Request, res: Response) => {
+export const createWard = async (req: Request, res: Response): Promise<any> => {
   try {
     // TODO: Implement actual ward creation logic
     const ward = req.body;
@@ -180,7 +183,7 @@ export const createWard = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to create ward',
-      message: (error as Error).message
+      message: 'Ward reference could not be created'
     });
   }
 };
@@ -190,10 +193,10 @@ export const createWard = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const getCommunities = async (req: Request, res: Response) => {
+export const getCommunities = async (req: Request, res: Response): Promise<any> => {
   try {
     // TODO: Implement actual communities fetching logic
-    const communities = [];
+    const communities: any[] = [];
 
     res.status(200).json({
       success: true,
@@ -203,7 +206,7 @@ export const getCommunities = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to fetch communities',
-      message: (error as Error).message
+      message: 'Community references are temporarily unavailable'
     });
   }
 };
@@ -213,7 +216,7 @@ export const getCommunities = async (req: Request, res: Response) => {
  * @param req Express Request
  * @param res Express Response
  */
-export const uploadGeoJSON = async (req: Request, res: Response) => {
+export const uploadGeoJSON = async (req: Request, res: Response): Promise<any> => {
   try {
     // TODO: Implement actual GeoJSON upload logic
     const file = req.file;
@@ -233,7 +236,7 @@ export const uploadGeoJSON = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to upload GeoJSON file',
-      message: (error as Error).message
+      message: 'GeoJSON file could not be processed'
     });
   }
 };

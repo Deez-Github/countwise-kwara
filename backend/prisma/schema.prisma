@@ -49,14 +49,20 @@ model Ward {
 }
 
 model DataSource {
-  id          Int      @id @default(autoincrement())
-  name        String   @unique
-  description String?
-  url         String?
-  type        String   // "GRID3", "WorldPop", "Census", etc.
-  lastUpdated DateTime?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id                  Int      @id @default(autoincrement())
+  name                String   @unique
+  description         String?
+  url                 String?
+  type                String   // "GRID3", "WorldPop", "Census", etc.
+  referencePeriod     String?
+  methodology         String?
+  geographicResolution String?
+  datasetVersion      String?
+  importedAt          DateTime?
+  verificationStatus  String   @default("unverified") // "unverified" | "pending" | "verified" | "rejected"
+  lastUpdated         DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
   
   // Opposite relations
   populationRecords PopulationRecord[] @relation("DataSource_Population")
@@ -69,6 +75,9 @@ model PopulationRecord {
   dataSourceId    Int
   dataSource      DataSource @relation(fields: [dataSourceId], references: [id], name: "DataSource_Population")
   year            Int
+  referencePeriod String?
+  datasetClass    String?    // "historical_census_count" | "modelled_estimate" | "population_projection" | "demonstration_data"
+  methodology     String?
   population      Int
   maleCount       Int?
   femaleCount     Int?

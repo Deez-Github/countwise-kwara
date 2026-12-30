@@ -29,7 +29,7 @@ CountWise Kwara is a comprehensive web application designed to organize, analyze
 ### Backend
 - Node.js with Express
 - TypeScript
-- SQLite database
+- PostgreSQL database
 - Prisma ORM
 
 ### AI Integration
@@ -44,11 +44,14 @@ CountWise Kwara is a comprehensive web application designed to organize, analyze
 
 ### Installation
 
-1. Clone the repository
-2. Install dependencies for both frontend and backend
-3. Configure environment variables
-4. Initialize the database
-5. Start the application
+1. Install PostgreSQL and create a dedicated local development database.
+2. Copy `backend/.env.example` to `backend/.env`.
+3. Set `DATABASE_URL` to the local PostgreSQL connection and generate a unique `JWT_SECRET`.
+4. Install backend and frontend dependencies.
+5. Inspect the database with `npx prisma migrate status` before applying any migrations.
+6. Start the backend and frontend.
+
+Never use a production database URL for local development. Do not run `prisma migrate reset` against a database containing data. Production uses PostgreSQL configured through Render's private environment variables; frontend deployments connect through `VITE_API_URL` and must never contain backend credentials.
 
 Detailed installation instructions can be found in the setup documentation.
 

@@ -1,9 +1,10 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
+import prisma from '../lib/prisma';
+import { getConfiguredJwtSecret } from '../utils/secrets';
 
 interface JwtPayload {
   userId: number;
-  role: string;
 }
 
 declare global {
@@ -35,12 +36,41 @@ export const authenticateToken = (
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret') as JwtPayload;
-    req.user = {
-      userId: decoded.userId,
-      role: decoded.role
-    };
-    next();
+    const jwtSecret = getConfiguredJwtSecret();
+    if (!jwtSecret) {
+      res.status(500).json({
+        success: false,
+        error: 'Server configuration error',
+        message: 'JWT_SECRET must be a non-placeholder secret of at least 32 characters'
+      });
+      return;
+    }
+
+    const decoded = jwt.verify(token, jwtSecret, { algorithms: ['HS256'] }) as JwtPayload;
+    if (!Number.isInteger(decoded.userId)) {
+      res.status(403).json({
+        success: false,
+        error: 'Forbidden',
+        message: 'Invalid or expired token'
+      });
+      return;
+    }
+
+    void prisma.user.findUnique({
+      where: { id: decoded.userId },
+      select: { id: true, role: true }
+    }).then((user) => {
+      if (!user) {
+        res.status(403).json({
+          success: false,
+          error: 'Forbidden',
+          message: 'Invalid or expired token'
+        });
+        return;
+      }
+      req.user = { userId: user.id, role: user.role };
+      next();
+    }).catch(next);
   } catch (error) {
     res.status(403).json({
       success: false,
